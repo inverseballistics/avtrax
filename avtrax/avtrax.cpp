@@ -14,37 +14,55 @@
 #include "Projectile/simple_regression_model.hpp"
 #include "Projectile/visualizer.hpp"
 
+
 #include "Utilities/DBG.h"
 #include "Utilities/digit_utilities.h"
 #include "Utilities/mat_inspector.hpp"
 #include "Utilities/problem_utilities.h"
 #include "Utilities/random_source_wrapper.h"
 #include "Utilities/round_to_interval.h"
+#include "Utilities/sample_loader.hpp"
 
-int main(){
-	avtrax::calculate_flange_list();
+long double f(double x)
+{
+	double term_1 = 3.0F;
+	double term_2 = sqrt(x);
 
-	return 0;
+	return term_1/term_2;
+}
 
-	avtrax::integrator test;
+ int main()
+ {
+	
+	 //avtrax::calculate_flange_list();
 
-	std::vector<avtrax::flight_report> reports;
+	// return 0;
 
-	for (int sample = 0; sample < 10; sample++) {
-		printf("Sample %i,\n", sample);
+	//std::vector<Eigen::Vector3d>* impeller_flow = new std::vector<Eigen::Vector3d>;
+	//avtrax::compute_offset_sequence(impeller_flow);
 
-		double velocity_randomized = owj::normal_wrapper(40, 0.5);
-		double theta_randomized = owj::normal_wrapper(-0.2, 0.25);
 
-		avtrax::flight_report Report = test.simulate_for_parameters(Eigen::Vector3d(0, 10, 0), velocity_randomized, theta_randomized);
-		reports.push_back(Report);
-	}
+	
+	//return 0;*/
 
-	std::vector<std::pair<double, double>> data;
+	// Latent variable vector
+	avtrax::_LAMBDA_vector initial_LVs;
+	initial_LVs.mass = 0.3;
+	initial_LVs.C_L = 0.112;
+	initial_LVs.C_D = 0.012;
+	initial_LVs.rho = 1.2;
+
+	
+
+
+
+
+	/*std::vector<std::pair<double, double>> data;
 	for (auto i : reports) {
 		std::pair<double, double> n_data;
 		n_data.first = i.downrange_at_apogee().x();
 		n_data.second = i.altitude_at_apogee();
+		
 		data.push_back(n_data);
 	}
 
@@ -65,7 +83,7 @@ int main(){
 
 	cv::waitKey(0);
 
-	return 0;
+	return 0;*/
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu

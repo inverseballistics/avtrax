@@ -74,5 +74,17 @@
     <ClInclude Include="Projectile\flight_report.h">
       <Filter>Header Files\Projectile</Filter>
     </ClInclude>
+    <ClInclude Include="dimension_utilities.h">
+      <Filter>Header Files\Projectile</Filter>
+    </ClInclude>
+    <ClInclude Include="flight_record_tracking.hpp">
+      <Filter>Header Files\Projectile</Filter>
+    </ClInclude>
+    <ClInclude Include="Utilities\sample_loader.hpp">
+      <Filter>Header Files\Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="Projectile\calc_hamartia.hpp">
+      <Filter>Header Files\Projectile</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

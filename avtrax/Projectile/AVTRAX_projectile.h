@@ -6,14 +6,14 @@
 // System utilities
 // ----------------------------------------------------------------------------
 #include <iostream>
-#include <stdio.h>
-#include <cmath>
-#include <thread>
+#include <stdio.h >
+#include <cmath   >
+#include <thread  >
 
 // ----------------------------------------------------------------------------
 // OpenCV
 // ----------------------------------------------------------------------------
-#include <opencv2/core.hpp>
+#include <opencv2/core.hpp   >
 #include <opencv2/imgproc.hpp>
 #include <opencv2/highgui.hpp>
 
@@ -25,7 +25,6 @@
 // ----------------------------------------------------------------------------
 // Internal software utilities
 // ----------------------------------------------------------------------------
-
 #include "visualizer.hpp"
 
 
@@ -33,7 +32,7 @@ namespace avtrax {
 
 	class AVTRAX_projectile {
 	private:
-
+		
 	};
 }
 

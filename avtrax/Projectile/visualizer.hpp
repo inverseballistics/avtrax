@@ -26,6 +26,7 @@ namespace avtrax {
 
 		std::string ident;
 
+
 		// --------------------------------------------------------------------------
 		// Basis Vectors
 		// --------------------------------------------------------------------------
@@ -33,6 +34,7 @@ namespace avtrax {
 		Eigen::Vector3d Y_v = Eigen::Vector3d(0, 1, 0);
 		Eigen::Vector3d Z_v = Eigen::Vector3d(0, 0, 1);
 		
+
 		// --------------------------------------------------------------------------
 		// Mat parameters
 		// --------------------------------------------------------------------------
@@ -69,6 +71,8 @@ namespace avtrax {
 			cv::createTrackbar("psi", ident, &psiFP, 620);
 		}
 
+		std::string give_window_ident() { return ident; }
+		
 		void draw()
 		{
 			cv::namedWindow(ident, cv::WINDOW_AUTOSIZE);
@@ -90,7 +94,7 @@ namespace avtrax {
 			C = q_t * C;
 		}
 
-		void draw_vector(Eigen::Vector3d p, cv::Scalar color, bool scale = true)
+		void draw_vector(Eigen::Vector3d p, cv::Scalar color)
 		{
 			cv::Point origin(origin_offset.x() + 0 * meter_scale,
 							(matx - 1) - origin_offset.y() - 0 * meter_scale );
@@ -103,18 +107,6 @@ namespace avtrax {
 			cv::imshow(ident, bg_mat);*/
 		}
 
-		void draw_vector(Eigen::Vector3d position, Eigen::Vector3d v, cv::Scalar color, bool scale = true)
-		{
-			cv::Point origin(origin_offset.x() + position.x() * meter_scale,
-				(matx - 1) - origin_offset.y() - position.y() * meter_scale);
-
-			cv::Point y_end(origin_offset.x() + v.x() * meter_scale,
-				(matx - 1) - origin_offset.y() - v.y() * meter_scale);
-			cv::line(bg_mat, origin, y_end, color, 1);
-
-			/*cv::namedWindow(ident, cv::WINDOW_AUTOSIZE);
-			cv::imshow(ident, bg_mat);*/
-		}
 
 		void draw_point(Eigen::Vector3d p, cv::Scalar color)
 		{
@@ -151,7 +143,7 @@ namespace avtrax {
 		{
 			position = recompute_vector(position);
 			v = recompute_vector(v);
-			draw_vector(position, v, color);
+			connect_vectors(position, v, color);
 		}
 
 		void draw_from_source(Eigen::Vector3d p, cv::Scalar color)
@@ -172,6 +164,61 @@ namespace avtrax {
 			//p_2 = recompute_vector(p_2);
 			connect_vectors(p_1, p_2, color);
 		}
+
+		void project(Eigen::Vector3d p_1, Eigen::Vector3d p_2, double psi, double theta, double r, cv::Scalar color)
+		{
+			// Produce the vector defining the camera position as specificied by the spherical coordinate
+			// system triplet [psi, theta, r]
+
+			Eigen::Vector3d C = Z_v * r;
+
+			Eigen::Vector3d X_p = X_v;
+			Eigen::Vector3d Y_p = Y_v;
+
+			Eigen::Quaterniond Q_Y; Q_Y.w() = cos(psi / 2); Q_Y.vec() = Y_p * sin(psi / 2);
+
+			X_p = Q_Y * X_p;
+			C = Q_Y * C;
+
+			Eigen::Quaterniond Q_X; Q_X.w() = cos(theta / 2); Q_X.vec() = X_p * sin(psi / 2);
+
+			Y_p = Q_X * Y_p;
+			C = Q_X * C;
+
+		
+			// End offset of both perspective vector and bases; begin drawing
+			// ---------------------------------------------------------------------------------------------
+
+			// C + v = p
+			// p - C = v
+
+			// Offset vectors
+			Eigen::Vector3d v_1 = p_1 - C;
+			Eigen::Vector3d v_2 = p_2 - C;
+
+			// Projections thereof onto offset bases
+			Eigen::Vector3d v_1_X_p_projection = (v_1.dot(X_p)) * X_p;
+			Eigen::Vector3d v_1_Y_p_projection = (v_1.dot(Y_p)) * Y_p;
+
+			Eigen::Vector3d v_2_X_p_projection = (v_2.dot(X_p)) * X_p;
+			Eigen::Vector3d v_2_Y_p_projection = (v_2.dot(Y_p)) * Y_p;
+
+			// Points upon target Mat
+			cv::Point origin_1(origin_offset.x() + v_1.dot(X_p) * meter_scale,
+				  (matx - 1) - origin_offset.y() - v_1.dot(Y_p) * meter_scale);
+
+			cv::Point origin_2(origin_offset.x() + (int)v_2.dot(X_p) * meter_scale,
+				  (matx - 1) - origin_offset.y() - (int)v_2.dot(Y_p) * meter_scale);
+
+			// Draw
+			cv::line(bg_mat, origin_1, origin_2, color, 1, cv::LINE_AA);
+		}
+
+		void project_point(Eigen::Vector3d p, double psi, double theta, double r, cv::Scalar color)
+		{
+			project(p, p, psi, theta, r, color);
+		}
+
 
 		void clear()
 		{

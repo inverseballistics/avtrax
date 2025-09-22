@@ -12,8 +12,6 @@
 
 #include <Eigen/Dense>
 
-
-
 #include "avtrax_chart.hpp"
 #include "visualizer.hpp"
 #include "flight_report.h"
@@ -38,7 +36,7 @@ namespace avtrax {
 			data(n_data)
 		{
 			chart = new avtrax::avtrax_chart("Quadratic Regression Model", cv::Scalar(0, 0, 0, 255));
-			fvis = new avtrax::visualizer(30, 0.9, 0.9, "Fitness Landscape", 0.75);
+			fvis = new avtrax::visualizer(30, 0.9, 0.9, "Fitness Landscape", 0.5);
 			gradient_max = Eigen::Vector2d(0, 0);
 		}
 
@@ -72,8 +70,12 @@ namespace avtrax {
 			double delta_quadratic =          (S(x + h, y) - S(x, y))
 				                     / //  ------------------------------
 				                                      h
-				;
+								     ;
 
+			//
+			// 
+			// 
+			
 			// --- Constant term
 			// -------------------------------------------------------------------------
 
@@ -87,9 +89,13 @@ namespace avtrax {
 
 		void draw_chart()
 		{
+
 			chart->clear();
 			for (auto i : data) {
 				chart->plot_point(i.first, i.second, cv::Scalar(255, 255, 255));
+
+				printf("x: %f | y: %f\n", i.first, i.second);
+				cv::waitKey(0);
 			}
 		}
 
@@ -98,7 +104,7 @@ namespace avtrax {
 			//printf("Maximum gradient components: %f | %f \n", maximum_gradient.x(), maximum_gradient.y());
 
 			static constexpr double x_domain = 600.00;
-			static constexpr double y_domain = 8.00;
+			static constexpr double y_domain = 16.00;
 
 			// Maximum step size -- i.e., minimum number of steps required to traverse a domain
 			static constexpr double min_traversal_steps = 50.00;
@@ -114,6 +120,46 @@ namespace avtrax {
 			source.y() *= y_coefficient;
 
 			return source;
+		}
+
+		Eigen::Vector3d compute_normalized_gradient(Eigen::Vector3d p)
+		{
+			// 1.
+			// 
+			// Gradient at position
+			// --------------------------------------------------------------------------
+			Eigen::Vector2d gradient = compute_gradient(p); 
+
+
+
+			// 2.
+			// 
+			// Normalization / automatic adjustment and modulation functions
+			// --------------------------------------------------------------------------
+			gradient = normalize_step(gradient, gradient_max);
+			gradient = normalize_step_size(gradient);
+
+
+
+			// 3.
+			// 
+			// Scaling of yielded value -- the unmodulated form may be adequately 
+			// insubstantial to produce an asymptotically-equitable erosion of 
+			// efficacy for intutive contemplation and inspection methods
+			// --------------------------------------------------------------------------
+			static constexpr double scalar_for_overall_yield = 40;
+			gradient *= scalar_for_overall_yield;
+
+
+			// 4.
+			//
+			// Specific scaling of the product's components
+			// --------------------------------------------------------------------------
+			Eigen::Vector3d gradient_translated(gradient.x() * 0.5, gradient.y() * 8, 0);
+
+
+			//
+			return gradient_translated;
 		}
 
 		void draw_gradient_field()
@@ -135,7 +181,7 @@ namespace avtrax {
 			Eigen::Vector2d g_2 = compute_gradient(p_2);
 			fvis->vector(Eigen::Vector3d(p_2.x(), p_2.y(), 0),
 						 Eigen::Vector3d(p_2.x(), p_2.y(), S(p_2.x(), p_2.x())),
-						 cv::Scalar(255, 255, 0)
+						 cv::Scalar(255, 255, 255)
 			);
 			if (p_2.x() > gradient_max.x()
 				|| p_2.y() > gradient_max.y()
@@ -145,7 +191,7 @@ namespace avtrax {
 			Eigen::Vector2d g_3 = compute_gradient(p_3);
 			fvis->vector(Eigen::Vector3d(p_3.x(), p_3.y(), 0),
 						 Eigen::Vector3d(p_3.x(), p_3.y(), S(p_3.x(), p_3.x())),
-					     cv::Scalar(0, 255, 255)
+					     cv::Scalar(255, 255, 255)
 			);
 			if (p_3.x() > gradient_max.x()
 				|| p_3.y() > gradient_max.y()
@@ -155,26 +201,41 @@ namespace avtrax {
 			Eigen::Vector2d g_4 = compute_gradient(p_4);
 			fvis->vector(Eigen::Vector3d(p_4.x(), p_4.y(), 0),
 				         Eigen::Vector3d(p_4.x(), p_4.y(), S(p_4.x(), p_4.x())),
-						 cv::Scalar(255, 0, 255)
+						 cv::Scalar(255, 255, 255)
 			);
 			if (p_4.x() > gradient_max.x()
 				|| p_4.y() > gradient_max.y()
 				)   gradient_max = g_4;
 
+
+
+			///
+
+
+
+			//   ( /// *** )
+			//
+			// The portion for constructing the gradient field is established below
+			//
+			// -----------------------------------------------------------------------------------------
+			////////////////////////////////////////////////////////////////////////////////////////////
+			
+
+
 			printf("Maximum gradient components: %f | %f \n", gradient_max.x(), gradient_max.y());
 
 			for (double ix = -310; ix < 300; ix += 25) {
-				for (double iy = -400; iy < 500; iy += 25) {
-					Eigen::Vector3d p(ix, iy, 0); //Evaluation position
-					Eigen::Vector2d gradient = compute_gradient(p); // Gradient at position
-					gradient = normalize_step(gradient, gradient_max);
-					gradient = normalize_step_size(gradient);
+				for (double iy = 0; iy < 400; iy += 25) {
 
-					gradient *= 40;
+					Eigen::Vector3d p(ix, iy, 0); //Evaluation position
+
+					//Eigen::Vector2d gradient = compute_gradient(p); // Gradient at position
+					//gradient = normalize_step(gradient, gradient_max);
+					//gradient = normalize_step_size(gradient);
+					//gradient *= 40;
 					
-					Eigen::Vector3d gradient_translated(gradient.x(), gradient.y(), 0);
-					//Eigen::Vector3d gradient_translated(gradient.x() * 70, gradient.y() * 0.15, 0);
-					//gradient_translated.x() *= 70;
+					Eigen::Vector3d gradient_translated = compute_normalized_gradient(p);
+					
 					gradient_translated += p;
 
 					fvis->vector(p, gradient_translated, cv::Scalar(255, 0, 0));
@@ -196,8 +257,8 @@ namespace avtrax {
 
 			draw_gradient_field();
 
-			for (double ix = -300; ix < 300; ix += 10) {
-				for (double iy = -400; iy < 500; iy += 25) {
+			for (double ix = -0.5; ix <0.5; ix += 0.01) {
+				for (double iy = -800; iy < 900; iy += 25) {
 					Eigen::Vector3d p(ix, iy, S(ix, iy));
 					fvis->point(p, cv::Scalar(0, 0, 255, 255));
 					//p.z() = 0;
@@ -212,7 +273,7 @@ namespace avtrax {
 					Eigen::Vector3d v_grid_x(ix - grid_x, iy, S(ix - grid_x, iy));
 					fvis->vector(p, v_grid_x, bar.sample(S(ix, iy)));
 
-					printf("x: %f, y: %f, S: %f\n", ix, iy, S(ix, iy));
+					//printf("x: %f, y: %f, S: %f\n", ix, iy, S(ix, iy));
 
 					if (S(ix, iy) < min_s) {
 						min_s = S(ix, iy);
@@ -223,40 +284,49 @@ namespace avtrax {
 			}
 
 
-			Eigen::Vector3d descender(300, 500, 0);
+			Eigen::Vector3d descender(-0.01, 200, 0);
+
 
 			int i = 0;
 			while (1) {
+
+				printf("Descender: %f, %f\n", descender.x(), descender.y());
+				chart->quadratic_intercept(100, descender.x(), descender.y());
+				cv::waitKey(0);
+				
 				Eigen::Vector2d gradient = compute_gradient(descender);
 
-				printf("Gradient:  dS / dx: %f    |    dS / dy: %f\n", gradient.x(), gradient.y());
+				
 				gradient = normalize_step(gradient, gradient_max);
 				gradient = normalize_step_size(gradient);
-				Eigen::Vector3d gradient_translated(gradient.x(), gradient.y()*100, 0);
+				Eigen::Vector3d gradient_translated(gradient.x(), gradient.y(), 0);
 
 				//Eigen::Vector3d gradient_translated(gradient.x() * 70, gradient.y() * 0.0015, 0);
-				static constexpr double step_coeffiecient = -50.0;
+				
+
+				gradient_translated = compute_normalized_gradient(descender);
+				static constexpr double step_coeffiecient = -1.9;
 				gradient_translated *= step_coeffiecient;
 
-				printf("Translated:  dS / dx: %f    |    dS / dy: %f\n\n",
+				printf("Gradient:  dS / dx: %f    |    dS / dy: %f\n\n",
 					gradient_translated.x(),
 					gradient_translated.y()
 				);
-				//Eigen::Vector3d gradient_translated(gradient.x(), gradient.y(), 0);
-
-				gradient_translated = descender + gradient_translated;
-
-				fvis->vector(descender, gradient_translated, cv::Scalar(0, 255, 255));
+			
+				fvis->vector(descender, descender + gradient_translated, cv::Scalar(0, 255, 255));
 				fvis->draw();
-				chart->quadratic_intercept(450, gradient_translated.x(), gradient_translated.y());
 
-				descender = gradient_translated;
+				gradient_translated.y() *= 100;
 
-				i++;
-				if (i == 50) {
-					cv::waitKey(0);
-					i = 0;
-				}
+				descender += gradient_translated;
+
+				chart->quadratic_intercept(200, descender.x(), descender.y());
+
+			
+				
+
+				cv::waitKey(0);
+				
 			}
 
 			Eigen::Vector3d min_bottom(xmin, ymin, 0);

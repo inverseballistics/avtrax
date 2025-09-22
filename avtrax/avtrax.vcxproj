@@ -72,14 +72,14 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>C:\lib\opencv\build\install\include;$(IncludePath)</IncludePath>
+    <IncludePath>C:\Users\Alexander Vickery\Documents\eigen-3.4.0;C:\Users\Alexander Vickery\Documents\opencv\build\include</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <LinkIncremental>false</LinkIncremental>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>D:\Documents\OWJ\AVTRAX\eigen-3.3.8;C:\lib\opencv\build\install\include;$(IncludePath)</IncludePath>
+    <IncludePath>C:\Users\Alexander Vickery\Documents\eigen-3.4.0;C:\Users\Alexander Vickery\Documents\opencv\build\include</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
@@ -94,8 +94,8 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\lib\opencv\build\lib\Debug;C:\lib\opencv\build\install\x64\vc16\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>opencv_world453d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>C:\Users\Alexander Vickery\Documents\opencv\build\x64\vc14\lib;C:\lib\opencv\build\install\x64\vc16\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opencv_world454d.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -124,8 +124,8 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\lib\opencv\build\lib\Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>opencv_world453d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>C:\Users\Alexander Vickery\Documents\opencv\build\x64\vc14\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opencv_world454d.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -148,9 +148,12 @@
     <ClCompile Include="avtrax.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="dimension_utilities.h" />
+    <ClInclude Include="flight_record_tracking.hpp" />
     <ClInclude Include="Projectile\avtrax_chart.hpp" />
     <ClInclude Include="Projectile\AVTRAX_projectile.h" />
     <ClInclude Include="Projectile\AVTRAX_utilities.hpp" />
+    <ClInclude Include="Projectile\calc_hamartia.hpp" />
     <ClInclude Include="Projectile\flight_report.h" />
     <ClInclude Include="Projectile\integrator.hpp" />
     <ClInclude Include="Projectile\projectile_interface.h" />
@@ -164,6 +167,7 @@
     <ClInclude Include="Utilities\problem_utilities.h" />
     <ClInclude Include="Utilities\random_source_wrapper.h" />
     <ClInclude Include="Utilities\round_to_interval.h" />
+    <ClInclude Include="Utilities\sample_loader.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

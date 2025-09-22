@@ -20,15 +20,24 @@
 
 namespace avtrax {
 
+	struct _LAMBDA_vector {
+		double mass;
+		double C_L;
+		double C_D;
+		double rho;
+	};
+
 	class integrator {
 	private:
-			
-		double mass;				    // Kilograms
+
+
 		Eigen::Vector3d velocity;		// Velocity
 		Eigen::Vector3d p;				// Position
 		Eigen::Quaterniond attitude;    // Cumulative rotations of basis vectors
 		Eigen::Vector3d omega;			// Angular velocity -- expressed in vehicle frame
 		double time;					// Equivalent to t_n -- see definition document
+
+		
 		
 		cv::Mat_<cv::Vec<uint8_t, 4>> test_mat;
 		static constexpr unsigned int tmatx = 1200;
@@ -40,11 +49,17 @@ namespace avtrax {
 		// position and orientation within the context of the subordinate RK slope 
 		// estimation steps.
 		// ----------------------------------------------------------------------------
-	    double H_;					         // Time &
+	    double          H_;					 // Time &
 		Eigen::Vector3d P_;                  // Position at the beginning of each iteration                    
+		
 
 		// ----------------------------------------------------------------------------
 		// End ephemeral variables
+		// ----------------------------------------------------------------------------
+
+
+		// ----------------------------------------------------------------------------
+		// Projectile geometry
 		// ----------------------------------------------------------------------------
 
 		static constexpr double BT_radius = (double)1/(double)36;
@@ -53,12 +68,30 @@ namespace avtrax {
 		static constexpr double FIN_H = ((double)1/ (double)36) * 2.0;
 		static constexpr double N_FIN = (double)4;
 		Eigen::Vector3d P_CG = Eigen::Vector3d((-(BT_length / 2) + FIN_L), 0, 0);
+		//const double A = 0.0576431;				// Frontal cross-sectional area
+		const double A = BT_radius * BT_radius * M_PI; 
+
+		// ----------------------------------------------------------------------------
+		// Latent variables, The preeminent data of our integrator
+		// 
+		// The heart is desperately wicked and deceitful above all things:
+		// Who can know it?
+		//			-- Jeremiah 17:9
+		// 
+		// Our heart is restless until it rests in You
+		//			-- Saint Augustine
+		// 
+		// ----------------------------------------------------------------------------
+		double rho = 1.2;		// Atmospheric flow density, kg/m^3
+		double C_L = 0.112;	    // Fin coefficient of lift
+		double C_d = 0.012;     // Drag coeccicient
+		double mass = 0.3;		// Kilograms
+		
 
 		// Basis of vehicle reference frame
 		Eigen::Vector3d X_v = Eigen::Vector3d(1, 0, 0);
 		Eigen::Vector3d Y_v = Eigen::Vector3d(0, 1, 0);
 		Eigen::Vector3d Z_v = Eigen::Vector3d(0, 0, 1);
-
 
 		// ----------------------------------------------------------------------------
 		// End vehicle geometry
@@ -66,15 +99,20 @@ namespace avtrax {
 
 		static constexpr double M_PI = (double)52163 / (double)16604;
 		static constexpr double meter_scale = 2;
-		static constexpr double h{ 0.05 };
+		static constexpr double h{ 0.3 };
+
+		// Visualization perspective for the trajectory, spherical coordinates
+		static constexpr double wvis_psi = 0.2;
+		static constexpr double wvis_theta = 0.5;
+		static constexpr double wvis_r = 500;
 
 		avtrax::visualizer* Visualizer;
 		avtrax::visualizer* wvis;
 
 	public:
-		integrator() : mass(0.3), time(0)
+		integrator(avtrax::_LAMBDA_vector stokhos) : time(0)
 		{
-			velocity << 0.1, 4, 0.1;
+			velocity << 0.1, 20, 0.1;
 			p << 0, 1, 0;
 			
 			omega << 0, 0, 0;
@@ -96,19 +134,26 @@ namespace avtrax {
 			Eigen::Quaterniond q_orbit; q_orbit.w() = cos(0.4986 / 2); q_orbit.vec() = Y_v * sin(0.4986 / 2);
 			velocity = q_orbit * velocity;
 
-			// Offset from the reference frame by pi/2 about the X axis
+			// Offset from the reference frame by pi/2 about the Z axis
 			Eigen::Quaterniond q_o; q_o.w() = cos(3.14159 / 4); q_o.vec() = X_v * sin(3.14159 / 4);
 
 			Eigen::Quaterniond q_y; q_y.w() = cos(theta_p / 2); q_y.vec() = Y_v * sin(theta_p / 2);
 			Eigen::Quaterniond q_z; q_z.w() = cos(theta_y / 2); q_z.vec() = Z_v * sin(theta_y / 2);
 			Eigen::Quaterniond q_x; q_x.w() = cos(theta_r / 2); q_x.vec() = X_v * sin(theta_r / 2);
 
-			attitude = q_x * q_z * q_y * q_o;
+			attitude = q_x * q_z * q_y;
+
+			set_LVs(stokhos);
+		}
+
+		void set_LVs(avtrax::_LAMBDA_vector stokhos) {
+			this->mass = stokhos.mass;
+			this->C_d = stokhos.C_D;
+			this->C_L = stokhos.C_L;
+			this->rho = stokhos.rho;
 		}
 
 		void draw_scales()
-			
-
 		{
 			static const Eigen::Vector2i surface_origin_offset(500, 400);
 			static constexpr uint32_t scale_offset = 50;
@@ -182,7 +227,7 @@ namespace avtrax {
 		{
 			static constexpr unsigned lat_divisions = 100;
 			static constexpr unsigned long_divisions = 100;
-
+				
 			static const long double r = 6.37100 * pow(10, 6);
 			const Eigen::Vector3d R(0, -r, 0);
 			wvis->vector(Eigen::Vector3d(0, 0, 0), R, cv::Scalar(200, 20, 0));
@@ -192,10 +237,9 @@ namespace avtrax {
 			wvis->vector(R, R + Z_v * 900000, cv::Scalar(255, 0, 0));
 
 			for (unsigned i = 1; i <= lat_divisions; i++) {
-				double theta = (3.14159 / lat_divisions) * i;
-				Eigen::Quaterniond q_x; q_x.w() = cos(theta / 2); q_x.vec() = X_v * sin(theta / 2);
+				double theta_latitude = (3.14159 / lat_divisions) * i;
+				Eigen::Quaterniond q_x; q_x.w() = cos(theta_latitude / 2); q_x.vec() = X_v * sin(theta_latitude / 2);
 
-				
 				for (unsigned j = 0; j < long_divisions; j++) {
 					double theta_long = (3.15159 / long_divisions) * j;
 					Eigen::Quaterniond q_z; q_z.w() = cos(theta_long / 2); q_z.vec() = Z_v * sin(theta_long / 2);
@@ -227,11 +271,15 @@ namespace avtrax {
 			}
 
 			// Draw LTP
-			static constexpr double LTP_SIZE = 500000;
+			// --------------------------------------------------------------------------------------
+
+			static constexpr double LTP_SIZE = 500000;               // m
 			static constexpr double LTP_square_size = 100000;
+
+
 			const int LTP_steps = (LTP_SIZE * 2) / LTP_square_size;
 
-			Eigen::Vector3d LTP_xstart(LTP_SIZE, 0, -LTP_SIZE);
+			Eigen::Vector3d LTP_xstart(-LTP_SIZE, 0, LTP_SIZE);
 			Eigen::Vector3d LTP_xend(-LTP_SIZE, 0, -LTP_SIZE);
 
 			for (int i = 0; i < LTP_steps; i++)
@@ -252,9 +300,36 @@ namespace avtrax {
 				LTP_xstart.x() = LTP_xstart.x() + LTP_square_size;
 				LTP_xend.x() = LTP_xend.x() + LTP_square_size;
 			}
+		}
 
-			
+		void draw_LTP()
+		{
+			static constexpr double LTP_SIZE = 300;              // m, linear magnitude of a single edge of the square boundary of the Local Tangent Plane (i.e., LTP)
+			static constexpr double LTP_square_size = 50;        // m, edge size for the subordinate square used to demonstrate distance within the LTP
 
+			const int LTP_steps = (LTP_SIZE * 2) / LTP_square_size;
+
+			Eigen::Vector3d LTP_xstart(-LTP_SIZE, 0, -LTP_SIZE);
+			Eigen::Vector3d LTP_xend(LTP_SIZE, 0, -LTP_SIZE);
+
+			for (int i = 0; i < LTP_steps; i++)
+			{
+				wvis->project(LTP_xstart, LTP_xend, wvis_psi, wvis_theta, wvis_r, cv::Scalar(100, 100, 100, 0));
+
+				LTP_xstart.z() = LTP_xstart.z() + LTP_square_size;
+				LTP_xend.z() = LTP_xend.z() + LTP_square_size;
+			}
+
+			LTP_xstart = Eigen::Vector3d(-LTP_SIZE, 0, LTP_SIZE);
+			LTP_xend = Eigen::Vector3d(-LTP_SIZE, 0, -LTP_SIZE);
+
+			for (int i = 0; i < LTP_steps; i++)
+			{
+				wvis->project(LTP_xstart, LTP_xend, wvis_psi, wvis_theta, wvis_r, cv::Scalar(100, 100, 100, 0));
+
+				LTP_xstart.x() = LTP_xstart.x() + LTP_square_size;
+				LTP_xend.x() = LTP_xend.x() + LTP_square_size;
+			}
 		}
 
 		void draw_vector(Eigen::Vector3d position, Eigen::Vector3d v, cv::Scalar color, bool scale=true)
@@ -271,11 +346,6 @@ namespace avtrax {
 				(tmatx - 1) - surface_origin_offset.y() - (v_.y() * meter_scale)
 			);
 			cv::line(test_mat, origin, y_end, color, 1);
-		}
-
-		double calc_e()
-		{
-			
 		}
 
 		Eigen::Vector3d calculate_surface_normal(int index)
@@ -305,10 +375,13 @@ namespace avtrax {
 		Eigen::Vector3d calculate_fin_offset(int index)
 		{
 			Eigen::Vector3d x_r((BT_length / -2) + FIN_L / 2, 0, 0);
+
 			//DBGLN("vertical distance to fin %i is %f", index, x_r.x());
+
 			Eigen::Vector3d yz_r = calculate_surface_normal(index);
 			yz_r *= 0.75;
 			//DBGLN("Magnitude of surface normal is %f", yz_r.norm());
+
 			Eigen::Vector3d ret = x_r + yz_r;
 			//DBGLN("Magnitude of ret is %f", ret.norm());
 			return ret;
@@ -316,8 +389,8 @@ namespace avtrax {
 
 		Eigen::Vector3d calculate_force_on_fin(int fin_index, Eigen::Vector3d v)
 		{
-			static constexpr double rho = 1.2;
-			static constexpr double C_L = 0.112;
+
+			
 			double v2 = v.norm() * v.norm();
 			//if (v2 < 0) {
 			//	v2 = -v2;
@@ -384,9 +457,7 @@ namespace avtrax {
 
 			// --- Aerodynamic Force 
 			// -------------------------------------------------------------------
-			static constexpr double rho   = 1.2;
-			static constexpr double C_d   = 0.012;
-			const double A = 0.0576431;
+			
 			double u = v.norm();
 
 			u *= u;
@@ -408,8 +479,8 @@ namespace avtrax {
 			Eigen::Vector3d thrust_direction = v;
 			thrust_direction.normalize();
 
-			if (t < 2.9) {
-				thrust_direction *= 28.9;
+			if (t < 2.5) {
+				thrust_direction *= 35; // N
 			}
 			else 
 				thrust_direction *= 0;
@@ -422,18 +493,19 @@ namespace avtrax {
 		Eigen::Vector3d g(double time, Eigen::Vector3d v, Eigen::Vector3d p)
 		{
 
-			Eigen::Vector3d I( 0.5*mass*BT_radius*BT_radius, 
-				               0.25*mass*BT_radius*BT_radius + 0.833*mass*BT_length*BT_length, 
+			Eigen::Vector3d I( 0.5  * mass * BT_radius * BT_radius, 
+				               0.25 * mass * BT_radius * BT_radius + 0.833 * mass * BT_length * BT_length, 
 							   0.25 * mass * BT_radius * BT_radius + 0.833 * mass * BT_length * BT_length
 							 );
+
 			Eigen::Quaterniond q_o; q_o.w() = cos(-3.14159 / 4); q_o.vec() = (attitude * Eigen::Vector3d(1, 0, 0)) * sin(-3.14159 / 4);
 			v = (attitude.conjugate() * v) * -1;
 			//v = q_o * v;
 
 
-			//Visualizer->draw_vector(attitude * Eigen::Vector3d(1, 0, 0), cv::Scalar(255, 0, 0));
-			//Visualizer->draw_vector(attitude * Eigen::Vector3d(0, 1, 0), cv::Scalar(0, 255, 0));
-			//Visualizer->draw_vector(attitude * Eigen::Vector3d(0, 0, 1), cv::Scalar(0, 0, 255));
+			Visualizer->draw_vector(attitude * Eigen::Vector3d(1, 0, 0), cv::Scalar(255, 0, 0));
+			Visualizer->draw_vector(attitude * Eigen::Vector3d(0, 1, 0), cv::Scalar(0, 255, 0));
+			Visualizer->draw_vector(attitude * Eigen::Vector3d(0, 0, 1), cv::Scalar(0, 0, 255));
 
 
 			for (int i = 0; i < N_FIN; i++) {
@@ -473,12 +545,15 @@ namespace avtrax {
 
 				Eigen::Vector3d alpha = (r_x.cross(F_x)) / I.x();
 				omega_x_n1 += omega_x_n + alpha * h;
+
+				//printf("omega_x_n1 components: \n x: %f\n, y: %f\n, z: %f\n", omega_x_n1.x(), 
+				//	                                                       omega_x_n1.y(), 
+				//	                                                       omega_x_n1.z());
+
 				//omega_x_n1 *= 0.01;
-				Visualizer->draw_vector(attitude * (omega_x_n1), cv::Scalar(0, 255, 255));
+				//Visualizer->draw_vector(attitude * (omega_x_n1), cv::Scalar(0, 255, 255));
 
-				//omega.x() += alpha.y() * h;
-
-				
+				//omega.x() += alpha.y() * h;	
 			}
 
 			/* --- Y axis ------------------------------------------------------------*/
@@ -540,7 +615,7 @@ namespace avtrax {
 			Eigen::Vector3d k_1 = f(time          , velocity                  ,  p                                             );
 			Eigen::Vector3d k_2 = f(time + h / 2  , velocity + (h / 2) * k_1  ,  p + velocity * (h / 2) + (0.5) * k_1 * h * h  );
 			Eigen::Vector3d k_3 = f(time + h / 2  , velocity + (h / 2) * k_2  ,  p + velocity * (h / 2) + (0.5) * k_2 * h * h  );
-			Eigen::Vector3d k_4 = f(time + h      , velocity +  h * k_3       ,  p + velocity * (h / 2) + (0.5) * k_3 * h * h  );
+			Eigen::Vector3d k_4 = f(time + h      , velocity +  h      * k_3  ,  p + velocity *  h      + (0.5) * k_3 * h * h  );
 
 			// RK slope average ////////////////////////////////////////////
 			Eigen::Vector3d k = ((double)1 / (double)6) * (k_1 + 2*k_2 + 2*k_3 + k_4);
@@ -560,16 +635,10 @@ namespace avtrax {
 			//velocity = velocity + k_1 * h;
 			//p += velocity * h;
 			
-			
 			// Basis of main reference frame
 			Eigen::Vector3d X_O(1, 0, 0);
 			Eigen::Vector3d Y_O(0, 1, 0);
 			Eigen::Vector3d Z_O(0, 0, 1);
-
-			// Basis of vehicle reference frame
-			Eigen::Vector3d X_v(1, 0, 0);
-			Eigen::Vector3d Y_v(0, 1, 0);
-			Eigen::Vector3d Z_v(0, 0, 1);
 
 			// Time update
 			time += h;
@@ -579,23 +648,31 @@ namespace avtrax {
 			// -------------------------------------------------------------------------
 
 			Eigen::Vector3d omega_t = g(time, velocity, p);
+			//printf("omega_t: %f\n", omega_t.norm());
+
+			// Translate to LTP frame
 			omega_t = attitude * omega_t;
 
 			double rv_norm = (omega_t).norm() * h;
 			//printf("rotating by %f\n", rv_norm);
 			omega_t.normalize();
+
 			Eigen::Quaterniond Omega; Omega.w() = cos(rv_norm / 2); Omega.vec() = omega_t * sin(rv_norm / 2);
 
 			//attitude = Omega * attitude;
 
-			X_v = attitude * X_v;
-			Y_v = attitude * Y_v;
-			Z_v = attitude * Z_v;
-
+			// Basis vectors are rotated in the LTP frame; they are invariant in that of the vehicle
+			X_v = attitude * X_O;
+			Y_v = attitude * Y_O;
+			Z_v = attitude * Z_O;
 			
-			draw_vector(p, X_v, cv::Scalar(0, 0, 255, 255));
+			//Visualizer-> vector(Eigen::Vector3d(0, 0, 0), X_v, cv::Scalar(0, 0, 255, 255));
+			//Visualizer-> vector(Eigen::Vector3d(0, 0, 0), Y_v, cv::Scalar(0, 255, 0, 255));
+			//Visualizer-> vector(Eigen::Vector3d(0, 0, 0), Z_v, cv::Scalar(255, 0, 0, 255));
+
+			/*draw_vector(p, X_v, cv::Scalar(0, 0, 255, 255));
 			draw_vector(p, Y_v, cv::Scalar(0, 255, 0, 255));
-			draw_vector(p, Z_v, cv::Scalar(255, 0, 0, 255));
+			draw_vector(p, Z_v, cv::Scalar(255, 0, 0, 255));*/
 		
 			//xdraw_vector(p, velocity, cv::Scalar(255, 0, 255));
 
@@ -609,8 +686,8 @@ namespace avtrax {
 			//Visualizer->recalculate_camera_position();
 			wvis->recalculate_camera_position();
 
-			Visualizer->draw_point(X_v * (BT_length / 2), cv::Scalar(255, 10, 255));
-			Visualizer->draw_point(Eigen::Vector3d(0, 0, 0), cv::Scalar(0, 255, 255));
+			//Visualizer->draw_point(X_v * (BT_length / 2), cv::Scalar(255, 10, 255));
+			//Visualizer->draw_point(Eigen::Vector3d(0, 0, 0), cv::Scalar(0, 255, 255));
 
 			for (int i = 0; i < 36; i++)
 			{
@@ -691,14 +768,12 @@ namespace avtrax {
 
 			
 
-			wvis->vector(p, p + velocity, cv::Scalar(255, 0, 0, 255));
-			wvis->point(p, cv::Scalar(0, 0, 255, 255));
+			wvis->project(p, p + velocity, wvis_psi, wvis_theta, wvis_r, cv::Scalar(255, 0, 0, 255));
+			wvis->project_point(p, wvis_psi, wvis_theta, wvis_r, cv::Scalar(0, 0, 255, 255));
 			
 			attitude = Omega * attitude;
 			Visualizer->draw();
 			wvis->draw();
-
-
 		}
 
 		void draw_rigid_body(int n = 0)
@@ -708,11 +783,12 @@ namespace avtrax {
 
 			Eigen::Vector2i surface_origin_offset(500, 400);
 			
-			
+
 			Eigen::Vector3d center(0, -6371000.0, 0);
 			cv::Point center_point(surface_origin_offset.x() + center.x() * meter_scale, 
 				                   (tmatx - 1) - surface_origin_offset.y() - center.y() * meter_scale
 			                      );
+
 			cv::circle(test_mat, center_point, (int)6371000 * meter_scale, cv::Scalar(255, 255, 0, 255), 1);
 			
 
@@ -732,7 +808,6 @@ namespace avtrax {
 								   (uint16_t)((double)origin.y - attitude.y())
 			                      );
 			//cv::line(test_mat, origin, velocity_end, cv::Scalar(0, 255, 0, 255), 3);
-
 			
 			//cv::namedWindow("flight profile", cv::WINDOW_AUTOSIZE);
 			//cv::imshow("flight profile", test_mat);
@@ -743,31 +818,72 @@ namespace avtrax {
 		void iterate_multi()
 		{
 			draw_scales();
+
+			draw_LTP();
+			Visualizer->draw();
+
 			while (1) {
-					
+				while (!(p.y() < 0)) {
+
 					DBGLN("\n");
 					DBGLN("Velocity: %f m/s", velocity.norm());
 					DBGLN("Altitude: %f meters", p.y());
 					DBGLN("Time: %f seconds", time);
-					
+
 					printf("Velocity: %f meters per second\n", velocity.norm());
 					printf("Altitude: %f meters\n", p.y());
 
-					
-					//draw_rigid_body();
+
+					draw_rigid_body();
 					iterate();
-					cv::waitKey(0);
+					cv::waitKey(10);
+				//	cv::waitKey(0);
 					Visualizer->clear();
+				}
+
+				velocity << 0.1, 20, 0.1;
+				p = Eigen::Vector3d(0, 1, 0);
+				time = 0;
+				attitude.w() = 0; attitude.vec() = Eigen::Vector3d(0, 0, 0);
+
+				omega << 0, 0, 0;
+
+
+				Visualizer->clear();
+				wvis->clear();
+
+
+				double theta_p = 0.0;
+				double theta_y = 1.5;
+				double theta_r = 0.9;
+
+				// Offset from the reference frame by pi/2 about the Z axis
+				Eigen::Quaterniond q_o; q_o.w() = cos(3.14159 / 4); q_o.vec() = X_v * sin(3.14159 / 4);
+
+				Eigen::Quaterniond q_y; q_y.w() = cos(theta_p / 2); q_y.vec() = Y_v * sin(theta_p / 2);
+				Eigen::Quaterniond q_z; q_z.w() = cos(theta_y / 2); q_z.vec() = Z_v * sin(theta_y / 2);
+				Eigen::Quaterniond q_x; q_x.w() = cos(theta_r / 2); q_x.vec() = X_v * sin(theta_r / 2);
+
+				attitude = q_x * q_z * q_y;
+
+
+				draw_LTP();
 			}
 		}
 
 		avtrax::flight_report simulate_for_parameters(Eigen::Vector3d p_initial, double v_initial, double theta_launchrail)
 		{
+
 			Eigen::Vector3d l_velocity = Eigen::Vector3d(0, v_initial, 0);
 
-			Eigen::Quaterniond q_l; q_l.w() = cos(theta_launchrail / 2); q_l.vec() = Z_v * sin(theta_launchrail / 2);
+			const Eigen::Vector3d Z_V_GLOBAL(0, 0, 1); 
+		
+
+			Eigen::Quaterniond q_l; q_l.w() = cos(theta_launchrail / 2); q_l.vec() = Z_V_GLOBAL * sin(theta_launchrail / 2);
 			l_velocity = q_l * l_velocity;
 			velocity = l_velocity;
+
+			std::cout << velocity << std::endl;
 
 			p = p_initial;
 
@@ -778,8 +894,8 @@ namespace avtrax {
 			test_mat = cv::Mat_<cv::Vec<uint8_t, 4>>(tmatx, tmaty);
 			test_mat = cv::Scalar(0, 0, 0, 255);
 
-			Visualizer = new avtrax::visualizer(30, 0.9, 0.9, "Visualization", 600);
-			wvis = new avtrax::visualizer(30, 0.9, 0.9, "World", 0.00005);
+			//Visualizer = new avtrax::visualizer(30, 0.9, 0.9, "Visualization", 600);
+			//wvis = new avtrax::visualizer(30, 0.9, 0.9, "World", 0.00005);
 
 			double theta_p = 0.0;
 			double theta_y = 1.5;
@@ -796,16 +912,24 @@ namespace avtrax {
 
 			
 			avtrax::flight_report ret;
+
+			ret.mass = mass;
 			ret.position_at_apogee = p;
+			ret.elevation = theta_launchrail;
 			ret.launch_direction = velocity; ret.launch_direction.normalize();
-				
+			ret.initial_velocity = v_initial; 
+
 			draw_scales();
 
 			time = 0;
 			while (1)
 			{
 				Visualizer->clear();
+				
 				iterate();
+
+				Visualizer->draw();
+				draw_LTP();
 
 				if (p.y() > ret.position_at_apogee.y())
 				{
@@ -815,6 +939,8 @@ namespace avtrax {
 
 				if (p.y() < 0) break;
 			}
+
+
 
 			return ret;
 		}

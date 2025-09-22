@@ -1,165 +1,184 @@
 ﻿  avtrax.cpp
-C:\Users\Alexander\source\repos\avtrax\avtrax\Utilities\digit_utilities.h(100,39): warning C4244: 'initializing': conversion from 'double' to 'uint16_t', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Utilities\digit_utilities.h(100,30): warning C4244: 'initializing': conversion from 'double' to 'const uint16_t', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Utilities\digit_utilities.h(118,34): warning C4244: '+=': conversion from 'double' to 'uint16_t', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Utilities\digit_utilities.h(129,50): warning C4267: 'initializing': conversion from 'size_t' to 'uint16_t', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Utilities\digit_utilities.h(129,50): warning C4267: 'initializing': conversion from 'size_t' to 'const uint16_t', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Utilities\digit_utilities.h(145,9): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Utilities\digit_utilities.h(154,19): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\avtrax_chart.hpp(50,16): warning C4244: 'initializing': conversion from 'double' to 'uint16_t', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\avtrax_chart.hpp(71,27): warning C4244: 'initializing': conversion from 'double' to 'uint32_t', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\avtrax_chart.hpp(199,36): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Utilities\digit_utilities.h(100,39): warning C4244: 'initializing': conversion from 'double' to 'uint16_t', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Utilities\digit_utilities.h(100,30): warning C4244: 'initializing': conversion from 'double' to 'const uint16_t', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Utilities\digit_utilities.h(118,34): warning C4244: '+=': conversion from 'double' to 'uint16_t', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Utilities\digit_utilities.h(129,50): warning C4267: 'initializing': conversion from 'size_t' to 'uint16_t', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Utilities\digit_utilities.h(129,50): warning C4267: 'initializing': conversion from 'size_t' to 'const uint16_t', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Utilities\digit_utilities.h(145,9): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Utilities\digit_utilities.h(154,19): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\avtrax_chart.hpp(50,16): warning C4244: 'initializing': conversion from 'double' to 'uint16_t', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\avtrax_chart.hpp(71,27): warning C4244: 'initializing': conversion from 'double' to 'uint32_t', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\avtrax_chart.hpp(187,17): warning C4244: 'initializing': conversion from 'double' to 'unsigned int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\avtrax_chart.hpp(188,21): warning C4244: 'initializing': conversion from 'double' to 'unsigned int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\avtrax_chart.hpp(189,20): warning C4244: 'initializing': conversion from 'double' to 'unsigned int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\avtrax_chart.hpp(190,18): warning C4244: 'initializing': conversion from 'double' to 'unsigned int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\avtrax_chart.hpp(347,29): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\avtrax_chart.hpp(198,39): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\avtrax_chart.hpp(346,39): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(59,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(60,16): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(96,39): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(61,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(62,16): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(100,39): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(95,39): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(99,39): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(99,41): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(103,41): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(98,38): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(102,38): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(109,36): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(114,36): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(108,39): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(113,38): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(112,36): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(124,36): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(111,38): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(123,39): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(122,36): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(127,36): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(121,38): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(126,38): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(132,36): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(208,38): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(131,39): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(207,41): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(135,36): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(211,38): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(134,38): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\visualizer.hpp(210,41): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\integrator.hpp(232,41): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\integrator.hpp(264,45): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\flight_report.h(230,1): warning C4267: 'initializing': conversion from 'size_t' to 'unsigned int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\flight_report.h(230,1): warning C4267: 'initializing': conversion from 'size_t' to 'const unsigned int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\flight_report.h(258,13): warning C4477: 'printf' : format string '%i' requires an argument of type 'int', but variadic argument 1 has type 'int64_t'
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\flight_report.h(258,13): message : consider using '%lli' in the format string
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\flight_report.h(258,13): message : consider using '%Ii' in the format string
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\flight_report.h(258,13): message : consider using '%I64i' in the format string
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\flight_report.h(359,17): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\flight_report.h(386,17): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\flight_report.h(668,1): warning C4267: 'initializing': conversion from 'size_t' to 'unsigned int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\flight_report.h(668,1): warning C4267: 'initializing': conversion from 'size_t' to 'const unsigned int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\integrator.hpp(280,41): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\integrator.hpp(310,41): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\integrator.hpp(339,45): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\integrator.hpp(263,47): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\integrator.hpp(338,47): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\integrator.hpp(271,45): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\integrator.hpp(346,45): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\integrator.hpp(270,46): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\integrator.hpp(345,46): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\integrator.hpp(714,64): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\integrator.hpp(789,64): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\integrator.hpp(713,53): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\integrator.hpp(788,53): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\integrator.hpp(716,52): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\integrator.hpp(721,57): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\integrator.hpp(792,52): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\integrator.hpp(797,57): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\integrator.hpp(720,48): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\integrator.hpp(796,48): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\integrator.hpp(726,44): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\integrator.hpp(802,44): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\integrator.hpp(731,36): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\integrator.hpp(807,36): warning C4244: 'argument': conversion from 'double' to '_Tp', possible loss of data
           with
           [
               _Tp=int
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(86,9): warning C4804: '<': unsafe use of type 'bool' in operation
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(529,28): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(536,30): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(686,19): warning C4244: 'initializing': conversion from 'double' to 'uint32_t', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(707,36): warning C4244: 'initializing': conversion from 'double' to 'uint16_t', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(707,25): warning C4244: 'initializing': conversion from 'double' to 'const uint16_t', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(727,36): warning C4244: 'initializing': conversion from 'double' to 'uint16_t', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(727,25): warning C4244: 'initializing': conversion from 'double' to 'const uint16_t', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Utilities\round_to_interval.h(100,39): warning C4267: 'return': conversion from 'size_t' to 'uint16_t', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Utilities\round_to_interval.h(190,30): warning C4267: '=': conversion from 'size_t' to 'uint16_t', possible loss of data
-C:\Users\Alexander\source\repos\avtrax\avtrax\Utilities\random_source_wrapper.h(31,18): warning C4244: 'initializing': conversion from 'long' to '_IntType', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(99,9): warning C4804: '<': unsafe use of type 'bool' in operation
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(560,4): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(567,4): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(731,19): warning C4244: 'initializing': conversion from 'double' to 'uint32_t', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(752,36): warning C4244: 'initializing': conversion from 'double' to 'uint16_t', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(752,25): warning C4244: 'initializing': conversion from 'double' to 'const uint16_t', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(772,36): warning C4244: 'initializing': conversion from 'double' to 'uint16_t', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(772,25): warning C4244: 'initializing': conversion from 'double' to 'const uint16_t', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Projectile\AVTRAX_utilities.hpp(1278,66): warning C4552: '-': result of expression not used
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Utilities\round_to_interval.h(100,39): warning C4267: 'return': conversion from 'size_t' to 'uint16_t', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Utilities\round_to_interval.h(190,30): warning C4267: '=': conversion from 'size_t' to 'uint16_t', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\avtrax.cpp(143,27): warning C4305: 'argument': truncation from 'const double' to 'float'
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\avtrax.cpp(147,28): warning C4305: 'argument': truncation from 'const double' to 'float'
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\avtrax.cpp(366,69): warning C4244: 'initializing': conversion from 'double' to 'unsigned int', possible loss of data
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Utilities\random_source_wrapper.h(31,18): warning C4244: 'initializing': conversion from 'long' to '_IntType', possible loss of data
           with
           [
               _IntType=uint8_t
           ]
-C:\Users\Alexander\source\repos\avtrax\avtrax\Utilities\random_source_wrapper.h(99): message : see reference to function template instantiation 'int owj::random_source_wrapper<uint8_t>(_IntType,_IntType)' being compiled
+C:\Users\Alexander Vickery\Documents\source\repos\avtrax\avtrax\Utilities\random_source_wrapper.h(99): message : see reference to function template instantiation 'int owj::random_source_wrapper<uint8_t>(_IntType,_IntType)' being compiled
           with
           [
               _IntType=uint8_t
           ]
-  avtrax.vcxproj -> C:\Users\Alexander\source\repos\avtrax\x64\Debug\avtrax.exe
+  avtrax.vcxproj -> C:\Users\Alexander Vickery\Documents\source\repos\avtrax\x64\Debug\avtrax.exe

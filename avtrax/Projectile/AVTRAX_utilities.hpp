@@ -1,4 +1,4 @@
-#ifndef AVTRAX_UTILITIES_HPP__
+﻿#ifndef AVTRAX_UTILITIES_HPP__
 #define AVTRAX_UTILITIES_HPP__
 
 // ----------------------------------------------------------------------------
@@ -28,6 +28,7 @@
 #include "visualizer.hpp"
 #include "integrator.hpp"
 #include <corecrt_math_defines.h>
+#include "avtrax_chart.hpp"
 
 namespace avtrax {
 
@@ -79,6 +80,18 @@ namespace avtrax {
 		}
 
 		return ret;
+	}
+
+	// Generic unit brevity abbreviation for derived units equal
+	// to 10^-3 of the base
+	// 
+	// E.g., if the input is millimeters, its translation as meters
+	// will be returned. Taking the inverse fulfills the counterposed
+	// case.
+	// ---------------------------------------------------------------------------
+	double milli(double input)
+	{
+		return (input * pow(10, -3));
 	}
 
 	double normalize_gradient_component(double input)
@@ -181,9 +194,9 @@ namespace avtrax {
 
 	void calc_power()
 	{
-		static constexpr double u = 2600; //m/s
+		static constexpr double u   = 2600;                  //m/s
 		static constexpr double rho = 0.249317;
-		static constexpr double r = 0.10;
+		static constexpr double r   = 0.10;
 		static constexpr double omega = 1251;
 		static constexpr double h = 0.063;
 		static constexpr double C_l = 1.0;
@@ -231,6 +244,10 @@ namespace avtrax {
 		printf("Stress on a single post was computed as %f MPa\n", post_stress);
 
 	}
+
+
+	double m_to_inches(double x) { return x / 0.0254; }
+
 
 	void print_area()
 	{
@@ -324,10 +341,10 @@ namespace avtrax {
 		screw_radial_sizes.push_back(0.00714375); // 3/8"-16
 		screw_radial_sizes.push_back(0.0125); // 1/2
 
-		const double E_Ti_6Al_4V = (double)50.7 * pow(10, 9);
+		const double E_Ti_6Al_4V = (double)197.7 * pow(10, 9);
 		const double P = (double)30.0 * pow(10, 6);
-		static constexpr double r_i = 0.062992;
-		static constexpr double screw_height = 0.0254;
+		static constexpr double r_i = (1.50F * 0.0254F);
+		static constexpr double screw_height = 0.0125;
 		static constexpr double tau = 0;
 
 		for (double r_s : screw_radial_sizes) {
@@ -337,6 +354,22 @@ namespace avtrax {
 		}
 	}
 	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	static constexpr double omega = 1290;							  // Angular velocity of pump assembly,                 rad/s
 				     double r_i = 0.0125;						      // Inner radius of pump, 			                    m
 	static constexpr double r_o = 0.0762;							  // Outer radius of pump,                              m
@@ -382,8 +415,6 @@ namespace avtrax {
 		return r_i; 
 	}
 
-	double m_to_inches(double x) { return x / 0.0254; }
-
 	void inlet_flange_calculations()
 	{
 		printf("----------------------------------------------------------------------\n\n");
@@ -412,7 +443,7 @@ namespace avtrax {
 		static const double E = (double)68.0F * pow(10, 9);            // Elastic modulus of 6061 aluminium alloy, GPa
 		static const double G = (double)26.0F * pow(10, 9);            // Shear modulus of 6061 aluminium alloy, GPa
 
-		// Thickness -- i.e., interrradial dimension -- of the LO2 suuply pipe, 
+		// Thickness -- i.e., interrradial dimension -- of the LO2 supply pipe, 
 		// attained by the cylinder stress equation, meters by the system facilitating its derivation
 		static const double t = (              ((double)500.0F * pow(10, 3)) * r_i             )
 			                    / // --------------------------------------------------------
@@ -464,7 +495,7 @@ namespace avtrax {
 
 		// Blade-relative flow velocity
 		V_blade += inflow_circumferential;
-		
+
 		printf("Axial velocity specified at %f m/s and blade alpha specified as %f rad.\n", V_I_x, alpha_b);
 		//const double V_b = (V_I_x + (-V_blade));
 		const double V_b = sqrt((V_I_x * V_I_x) + (V_blade * V_blade));
@@ -475,17 +506,17 @@ namespace avtrax {
 
 		// Incidence angle of flow
 		const double alpha_I = M_PI / 2 - atan((-V_blade) / V_I_x);
-		
+
 		printf("Computed alpha_I: %f radians\n", alpha_I);
 		// ------------------------------------------------------------------------
 
 
 		// Distance between blades
-		const double d =  ((     (double)1.0f
-			              /  // --------------
-		                    	tan(alpha_I)
-			              )
-			               *  sin(alpha_b) * B ) - (cos(alpha_b) * B);
+		const double d = (((double)1.0f
+			/  // --------------
+			tan(alpha_I)
+			)
+			* sin(alpha_b) * B) - (cos(alpha_b) * B);
 		printf("Distance between blades computed as %f m \n", d);
 		// ------------------------------------------------------------------------
 
@@ -498,11 +529,11 @@ namespace avtrax {
 		printf("The axial distance of the blade at the midpoint was computed as %f m\n", y_B);
 
 		// Circumferential distance of blade at blade tip
-		const double x_B_tip = ( r_o / ((r_o + r_i) * 0.5) ) * x_B;
+		const double x_B_tip = (r_o / ((r_o + r_i) * 0.5)) * x_B;
 		printf("Circumferential distance at blade tip: %f\n", x_B_tip);
 
 		// Circumferential distance of the blade at the root
-		const double x_B_root = (r_i / ((r_o + r_i) * 0.5) ) * x_B;
+		const double x_B_root = (r_i / ((r_o + r_i) * 0.5)) * x_B;
 		printf("Circumferential distance at blade root: %f\n", x_B_root);
 
 
@@ -523,18 +554,18 @@ namespace avtrax {
 		printf("Axial lift component computed as %f N\n", L_y);
 		// ------------------------------------------------------------------------
 
-		
+
 		// Exit velocity components
-		const double v_e_x = sqrtf(                    (  2 * L_x * B  )
-			                        / //  -----------------------------------------------
-			                                         (rho * Volume * lambda)
-		                          );
+		const double v_e_x = sqrtf((2 * L_x * B)
+			/ //  -----------------------------------------------
+			(rho * Volume * lambda)
+		);
 
 		printf("Tangential exit velocity computed as % f m / s\n", v_e_x);
 
-		const double v_e_y = sqrtf(                  (   2 * L_y * B  )
-			                          / //  ----------------------------------
-			                                      (rho * Volume * lambda )
+		const double v_e_y = sqrtf((2 * L_y * B)
+			/ //  ----------------------------------
+			(rho * Volume * lambda)
 		);
 
 		printf("Axial exit velocity computed as %f m / s\n", v_e_y);
@@ -544,7 +575,7 @@ namespace avtrax {
 		printf("Number of blades: %f\n", N_blades);
 
 		// Contacting angle of exit velocity triangle
-		const double gamma_E = atan(v_e_x / (v_e_y - V_blade ));
+		const double gamma_E = atan(v_e_x / (v_e_y - V_blade));
 		printf("gamma_E: %f rad.\n", gamma_E);
 
 		// Pitch of stator blades
@@ -560,21 +591,35 @@ namespace avtrax {
 		printf("Lift generated by a single stator blade: %f N\n", L_s);
 
 		// Tangential lift component
-		const double L_xs = cos(gamma_E)*L_s;
+		const double L_xs = cos(gamma_E) * L_s;
 		printf("Tangential lift component: %f N\n", L_xs);
-		
+
 		// Chord length of a single stator blade
 		const double B_stator = 2 * B;
 
 		// Tangential velocity change experienced by the fluid during its passage through the stator row
-		const double v_stator_exit_x = sqrt ( (        L_xs  * B_stator * 2                   )
-											  / // ------------------------------------
-													       ( rho * Volume )
-											  );
+		const double v_stator_exit_x = sqrt((L_xs * B_stator * 2)
+			/ // ------------------------------------
+			(rho * Volume)
+		);
 		printf("Tangential velocity change of fluid during cross-stator flow: %f m / s\n", v_stator_exit_x);
 		// ------------------------------------------------------------------------
 
 	}
+	
+
+
+
+
+
+
+
+
+
+	
+	//
+	// Heat exchanger
+	// ------------------------------------------------------------------------------------------------------
 
 	void heat_exhanger_calculations()
 	{
@@ -747,6 +792,545 @@ namespace avtrax {
 		}
 		goto TEMPERATURE_RESTART;
 	}
+
+
+
+	// ------------------------------------------------------------------------------------------------------
+	//
+	// Centrifugal Pump Impeller Geometry 
+	// ------------------------------------------------------------------------------------------------------
+	//
+	// 
+	//     This utility facilitates the design of a centrifugal
+	//     pump impeller via specifying the blades as it evolves
+	//	   towards the rotor edge. The coriolis force is used 
+	//     to attain an initial direction of displacement for
+	//	   outflowing fluid, and using this flow angle, a blade 
+	//	   geometry that will ideally use the reactive force of 
+	//     lift to further accelerate the flow
+	//     
+	// -------------------------------------------------------- */
+
+	// -----------------------------------------------------------------------------           
+	// 	                                                                                       
+	//  This is labyrinthine in terms of the multiple
+	//  access points for these. The general pattern is:                                         
+	// 
+	//  1. They hold their initialization values -- i.e, 0 --  before the offset 
+	//     computation progression begins. 
+	// 
+	// 	2. The initial values for these variables are specified in the 
+	// 	   Offset Series function; it copies them to the global variables
+	// 	   before entering the iterative portion
+	// 
+	// 	2. The Offset Series function calls the function for computing singular
+	// 	   offsets; the global variables are used as arguments
+	// 
+	//	3. The Singular Offset Function calls the numerical method for traversal time,
+	// 	   the previous starting conditions are likewise passed
+	// 
+	// 	4. The integrator calculates the values achieved by these variables when 
+	//     r = r_0 +S, and the global variables are updated with the new values.
+	// 
+	// 	5. The previous chain of functions returns to the Offset Series loop
+	// 
+	// 	7. The next iteration closes the cycle by again passing the global values
+	//		
+	// 
+	// 
+	//                   * <-------------------- *
+	// 	                 |                       |
+	//                   |      Series Loop      |  
+	//                   ↓                       |
+	// 	                 * --------------------> *
+	//                                      |
+	//                                      | 
+	//          -----------------           ↓
+	//		   | Passage Time &  |__     (passed)            
+	//		   | Offset          |  | <------------
+	// 	        -----------------   |              |
+    // 	         |__________________|              |
+	//			                                   |
+	//              |                              |
+	//              ↓                              |
+	//    * <------------                          |
+	//    |              |                         |
+	//    |   Iterator   |                         |
+	//    |    (Loop)    |                         |
+	//    ↓              |                         |
+	// 	   ------------> *                         |
+	//      |   |   |                              |
+	//      1   ... n   -- Repeated calls as       |
+	//      ↓   ↓   ↓      flow passage across     |
+	//      --------       [r_0, r_1] is solved    |
+	//     |   	    |                              |
+	//     | Global | ---------------------------->*
+	//     |        |         
+	//      --------
+	// 
+	// 
+	// 
+	//      -----------------------------------------------------------------------
+	//     |                                                                       |
+	//     |                     Overarching Context:                              |
+	//     |             Multiaxial Flow Deflection Algorithm                      |               
+	//     |         
+	//      
+	// 
+	//                     ----------> 
+	//                    |    Iterative c
+	// ------------ -----------------------------------------------------------------
+
+	double flow_radial_velocity = 0;       // m/s
+	double flow_radial_position = 0;       // m
+	double overarching_time = 0;           // s 
+    double S = milli(1);             // Offset, m, converted from millimeters
+
+	// Classical Runge-Kutta Step Function for the blade angle calculations hereafter
+	// These values are localized at the beginning of the iteration round; the subscript "_n" denotes this
+	double f_theta ( double time,             // Time
+		             double velocity,         // Radial velocity
+		             double r                 // Radial position
+	               ){
+
+		return omega * omega * r;
+	}
+
+	void iterate_flow_properties ( double h,     
+									 double velocity,
+									 double r,
+										double time
+	                             ){
+
+		const double k_1 = f_theta(time            ,  velocity                  ,  r                                            );
+		const double k_2 = f_theta(time + (h / 2)  ,  velocity + (h / 2) * k_1  ,  r + velocity * (h / 2) + (0.5) * k_1 * h * h );
+		const double k_3 = f_theta(time + (h / 2)  ,  velocity + (h / 2) * k_2  ,  r + velocity * (h / 2) + (0.5) * k_2 * h * h );
+		const double k_4 = f_theta(time +  h       ,  velocity +  h      * k_3  ,  r + velocity *  h      + (0.5) * k_3 * h * h );
+
+		// RK slope average -- Cf. AVTRAX integrator fundametal utility segment
+		double k = ((double)1 / (double)6) * (k_1 + 2 * k_2 + 2 * k_3 + k_4);
+
+		// Radial position update
+		r += ( h * velocity + ((double)0.5)*k*h*h );
+		flow_radial_position = r;
+
+			   ///\\\/// Diagnostic: position increment 
+			   const double position_increment = (h * velocity + ((double)0.5) * k * h * h);
+			   const double proportion_to_S = S / position_increment;
+			   printf("radial increment:%f\n", position_increment);
+
+		// Radial velocity update
+		velocity = velocity + h * k;
+		flow_radial_velocity = velocity;
+
+		// Time update 
+		time += h;
+
+		overarching_time = time;
+	}
+
+	// Numerically compute the time taken for a flow parcel to traverse S
+	//----------------------------------------------------------------------------
+	double compute_passage_time(double r_0,        // m, Initial radial position &
+		                        double v_radial_0  // m/s, radial velocity
+	                           )
+	{
+
+		// Time step, one order of magnitude reduced
+		// from the time taken by the radial velocity to traverse S
+		const double h = S / (   ( (double)10.0F ) * flow_radial_velocity );
+
+		// Import arguments to overarching value repositories
+		const double r_1 = r_0 + S;
+
+		flow_radial_velocity = v_radial_0;
+		flow_radial_position = r_0;
+		
+		// This may hold a nonzero value from a frevious enactment of this segment; 
+		// its erasure ensures that the algorithm will function properly when 
+		// plurally called
+
+		unsigned elapsed_iterations = 0; 
+		while (flow_radial_position < r_1) {
+			iterate_flow_properties(h, 
+				                    flow_radial_velocity,
+									flow_radial_position,
+									overarching_time
+									);
+
+
+			printf("Iteration round %i, radial velocity: %f, radial position %f\n", 
+				   elapsed_iterations, flow_radial_velocity, flow_radial_position
+				   );
+			
+			elapsed_iterations++;
+		}
+	
+		printf("Total time for traversal calculated as %f s\n", overarching_time);
+		return overarching_time;
+	}
+
+	
+
+	// End region of global variable sharing by plural functions
+	// -----------------------------------------------------------------------------------------------------
+	///////////////////////////////////////////////////////////////////////////////////////////////////////
+	
+
+
+
+	// Begin offset series portion
+	// -----------------------------------------------------------------------------------------------------
+	////////////////////////////////////////////////////////////////////////////////////////////////////////
+	
+	//Angular offset of the flow from Coriolis force during passage through S
+	double compute_coriolis_flow_offset(double r_0, double v_0) {
+
+		const double r_1 = r_0 + S;
+		const double difference_of_squares = ((r_1 * r_1) - (r_0 * r_0));
+
+		const double dividend_term = (double)2.0F;
+		const double divisor_term = pow(omega, 3) * difference_of_squares * compute_passage_time(r_0, v_0);
+
+		const double theta = atan(dividend_term / divisor_term);
+		const double theta_prime = M_PI - (M_PI / 2) - theta; 
+
+		printf("(coriolis_offset): theta' computed as %f\n", theta_prime);
+		return theta_prime; 
+	}
+
+	//static constexpr double S = 0.005;
+	//static constexpr double omega = 1920; // rad/s
+
+	// Initial radial velocity
+	double v_1_external = 1.0;
+
+	double calculate_v_1(double r_0, double v_0_tangential)
+	{
+		const double term_1 = pow(omega, 2.0F) * ((double)0.5F) * ((double)2.0F * r_0 * S + pow(S, 2.0F));
+		return sqrt(term_1) + v_0_tangential;
+	}
+
+	double calculate_t(double v_1, double v_0)
+	{
+		const double quotient = S / (v_1 + v_0);
+		return ((double)2.0F * quotient);
+	}
+
+	double calculate_local_blade_direction(double r_0, double v_0_tangential)
+	{
+		// Outer radius at final moment of the traversal round
+		const double r_1 = r_0 + S;
+		//printf("Outer radius computed as %f\n", r_1);
+
+		// Radial velocity at the conclusion of the traversal round
+		const double v_1 = calculate_v_1(r_0, v_0_tangential);
+		//printf("Radial velocity at terminus of traversal computed as %f\n", v_1);
+
+		// This measures the time during which the traversal process proceeds to completion
+		const double t = calculate_t(v_1, v_0_tangential);
+		//printf("Time encompassing the traversal process computed as %f\n", t);
+
+
+		// ----------------------------------------------------------------------------------------------------------------
+		// 
+		// This calculation is performed according to the following specification.
+		// 
+		//  
+		//
+		//               -1|       S         |              -1 |   1   | 
+		//      lim   tan  | --------------- |   =  lim   tan  | ----- |
+		//     S-->0       |   tω (r - r  )  |      t->0       |   tω  |
+		//                 |        1   0    |
+		//
+		// 
+		// 
+		// The comprehensive derivation of this equality is present in the Engine Design Documentation.
+		// Specifically, refer to pages 7-10. 
+		// 
+// 
+		//
+		// ----------------------------------------------------------------------------------------------------------------
+
+		const double divisor_term = t * omega;
+		const double internal_quotient = (double)1.0F / (divisor_term);
+		//  printf("Internal quotient -- i.e., the value supplied to the inverse tangent function -- was computed as %f\n", internal_quotient);
+
+		const double reflexive_angle = M_PI / 2 - atan(internal_quotient);
+		printf("Offset calculated to be %f radians | %f degrees | Radial velocity: %f\n", reflexive_angle,
+			(180 / M_PI) * reflexive_angle, v_1);
+
+		v_1_external = v_1;
+
+		return reflexive_angle;
+	}
+
+
+	void compute_offset_sequence(std::vector<Eigen::Vector3d>* flow_path_trace)
+	{
+		avtrax::visualizer* Visualizer = new avtrax::visualizer(30, 0.9, 0.9, "Impeller Flow Trajectory", 5000);
+		avtrax::value_color_bar color_bar(&(Visualizer->bg_mat), cv::Rect(20, 20, 100, 100), 80, 0);
+		color_bar.populate();
+
+		
+		// Unit: m, inner defining bound of the cross-sectional flow area at the start of passage. 
+		static constexpr double r_start = 0.0254;
+		flow_radial_position = r_start;
+
+		//Unit: m/s, radial velocity of the inflowing fluid
+		static constexpr double v_start = 2;
+		flow_radial_velocity = v_start;
+
+		// Unit: m, outer radius of rotor
+		static constexpr double r_impeller = 0.075400;
+
+		// Unit: m, maximum axial displacement acheived along the merdidional flow path
+		static constexpr double l_impeller = 0.3454;
+	
+
+		Eigen::Vector3d S_v  (0,      // X-axis is along the impeller's rotation axis
+			                  S,      // The initial velocity occurs exactly in a radial direction
+			                  0       // transverse motion along planes to which the X- or rotation axis is normal
+		                      );
+
+		Visualizer->vector(Eigen::Vector3d(0, 0, 0), S_v, cv::Scalar(0, 255, 255, 255));
+
+		// The individual offsets are applied by rotating the prior instance about this axis.
+		Eigen::Vector3d X_v(1, 0, 0);
+		//
+		// Quaternion facilitates rotation hereabout
+		Eigen::Quaterniond Q_a;
+
+			Visualizer->vector(Eigen::Vector3d(0, 0, 0), X_v, cv::Scalar(0, 0, 255, 255));
+			Visualizer->draw();
+			cv::waitKey(0);
+
+
+		// The "primary" flow path under consideration here emerges at a 
+		// linearly exclusive position of
+		//			 ]		//			p_f0 = [ 0,  r_impeller,  0 ]
+		// 
+		// Accordingly, the displacement path begins here
+		//   
+		// Total present sum of displacements
+		Eigen::Vector3d Sigma_v (0, r_start, 0);
+
+			Visualizer->point(Sigma_v, cv::Scalar(150, 20, 230));
+			Visualizer->vector(Eigen::Vector3d(0, 0, 0), Sigma_v, cv::Scalar(0, 0, 255, 255));
+			Visualizer->draw();
+			cv::waitKey(0);
+
+			// -----------------------------------------------------------------------------------------------
+			//
+			// Test: Draw a number (N) of radially extensive segments satisfying norm = r_impeller
+			//       equidistantly rotated about X_v
+			//
+			//--//
+			    //
+				//	
+				//////////////////////////////////////////////////////////////////////////////////////////////
+				Eigen::Vector3d R_v_ (0, r_impeller, 0);
+				Eigen::Quaterniond Q_Rv_; 
+
+
+				//
+				// The selection of this is arbitrary. In a production case, this is a prime whose LCD 
+				// with the other blade counts is 1. This prevents the emergence of catastrophic resonance 
+				// phenomena with the oscillatry input of the other blades and turbines. 
+				// Further, the number of blades is determined by the angle of attack with which 
+				// the inflowing fluid must contact the initial portions of the rotor -- i.e., the mostly
+				// axial portion of the meridional flow path. 
+				// ---------------------------------------------------------------------------------------
+				static constexpr double N_blades_ = (double)   50.0F;
+				const double R_theta_ = (M_PI * 2) / N_blades_;
+
+				Q_Rv_.w() = cos(R_theta_ / 2);  Q_Rv_.vec() = X_v * sin(R_theta_ / 2);
+
+				Eigen::Vector3d R_v_last_ = R_v_;
+
+				///\\\///\\\///\\\///\\\///
+
+				Eigen::Vector3d Sigma_v_prime_     = Sigma_v;
+				Eigen::Vector3d Sigma_v_prime_last_ = Sigma_v;
+
+				// Simultaneously, appropriate the contextually primordial value of the
+				// displacement vector to draw the inner radius -- i.e., the point of flow entry
+
+				for (unsigned i=0; i < ( (unsigned int) N_blades_); i++) {
+
+					// Impeller outlet radius 
+					// --------------------------------------------------------------------------------
+					
+					// Radial segment
+					Visualizer->vector(Eigen::Vector3d(0, 0, 0), R_v_, cv::Scalar(255, 255, 0, 255));
+
+					R_v_ = Q_Rv_ * R_v_; 
+					
+					// Line from tip of previous radial line to the subsequent member
+					// of this progression -- i.e., the next line produced immediately 
+					// prior via rotation of R_v_
+					Visualizer->vector(R_v_last_, R_v_, cv::Scalar(255, 255, 0, 255));
+
+					Visualizer->draw();
+					cv::waitKey(0);
+
+					R_v_last_ = R_v_;
+
+
+					// Inner radius
+					// -------------------------------------------------------------------------------
+
+					Visualizer->vector(Eigen::Vector3d(0, 0, 0), Sigma_v_prime_, cv::Scalar(0, 255, 0, 255));
+
+					Sigma_v_prime_ = Q_Rv_ * Sigma_v_prime_;
+
+					Visualizer->vector(Sigma_v_prime_last_, Sigma_v_prime_, cv::Scalar(0, 255, 0, 255));
+
+					Visualizer->draw();
+					cv::waitKey(0);
+
+					Sigma_v_prime_last_ = Sigma_v_prime_;
+
+				}
+
+
+		for (double r_xi = r_start; r_xi < r_impeller; r_xi += S) {
+
+			//Visualizer->vector(Sigma_v, S_v * 100, color_bar.sample(flow_radial_velocity));
+
+			Visualizer->vector(Sigma_v, Sigma_v + S_v, color_bar.sample(flow_radial_velocity));
+			
+
+			Visualizer->draw();
+			cv::waitKey(0);
+
+
+			//double loop_theta = calculate_local_blade_direction(r_xi, v_1_external);
+			//printf("Loop theta computed as %f\n", loop_theta); 
+			//printf("r_xi: %f\n", r_xi);
+			//cv::waitKey(0);
+
+			double loop_theta = M_PI/2 - compute_coriolis_flow_offset(flow_radial_position, flow_radial_velocity);
+			printf("Second theta: %f\n", loop_theta);
+			cv::waitKey(0);
+
+
+			Q_a.w() = cos(loop_theta / 2); Q_a.vec() = X_v * sin(loop_theta / 2);
+			Eigen::Vector3d O_v = Q_a * S_v;
+
+		
+			flow_path_trace->push_back(S_v);
+			Sigma_v += S_v;
+
+			printf("flow_radial_position: %f\n", flow_radial_position);
+
+			r_xi = flow_radial_position;
+			S_v = O_v;
+		}
+
+
+	}
+
+	void progressive_geometry()
+	{
+		// ------------------------------------------------------------------------------------
+		// Reference Frames
+		// ------------------------------------------------------------------------------------
+
+		// R, Impeller reference frame
+		const Eigen::Vector3d X_R = Eigen::Vector3d(1, 0, 0);
+		const Eigen::Vector3d Y_R = Eigen::Vector3d(0, 1, 0);
+		const Eigen::Vector3d Z_R = Eigen::Vector3d(0, 0, 1);
+
+		// P, Prism reference frame, changes during iteration
+		Eigen::Vector3d X_P = Eigen::Vector3d(1, 0, 0);
+		Eigen::Vector3d Y_P = Eigen::Vector3d(0, 1, 0);
+		Eigen::Vector3d Z_P = Eigen::Vector3d(0, 0, 1);
+
+		// ------------------------------------------------------------------------------------
+		// Flow Conditions at Inlet
+		// ------------------------------------------------------------------------------------
+
+		// Velocity of inflowing fluid expressed in an impeller-centered impeller-fixed reference frame
+		Eigen::Vector3d v_0_R = Eigen::Vector3d(20, 0, 0); 
+
+		// Flow velocity at the primordial commencement of a single iteration. This is expressed
+		// within the iteration-specific reference frame -- i.e., P, -- by which the geometric abstraction
+		// encompassing the same is specified 
+		Eigen::Vector3d v_0_P; 
+
+		// ------------------------------------------------------------------------------------
+		// Impeller Geometry
+		// ------------------------------------------------------------------------------------
+
+		// Inner radius -- i.e., norm of a vector from the X_R axis to D -- at the impeller entrance 
+		const double r_0 = 0.0254;
+		
+		// Inner radius -- by the same definition as above -- at the locality where flow exits the impeller
+		const double r_1 = 0.075400;
+
+		// Interradial distance at the impeller entrance -- specifies H for initial iteration
+		// Unit: m. Specifies r within each iteration; this takes r_0 as an initial value 
+
+		double r_n =  sqrt (               m_dot_LO2 
+			               / // ------------------------------
+			                  (     rho * v_0_R.norm() * M_PI    )
+			               );                                             -   pow(r_0, 2);
+
+		
+		
+
+
+		
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	void curved_pipe_calculations()
 	{
